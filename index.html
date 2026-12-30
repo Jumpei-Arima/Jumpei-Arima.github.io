@@ -1,18 +1,228 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jumpei Arima</title>
+  <meta name="author" content="Jumpei Arima">
+  <meta name="description" content="Jumpei Arima is a robotics researcher at Toyota Motor Corporation working on robot learning from large-scale data.">
+  <link rel="canonical" href="https://jumpei-arima.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jumpei-arima.github.io/">
+  <meta property="og:title" content="Jumpei Arima">
+  <meta property="og:description" content="Robotics researcher at Toyota Motor Corporation working on robot learning from large-scale data.">
+  <meta property="og:image" content="https://jumpei-arima.github.io/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@arijun37">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+  <header class="intro">
+    <img class="photo" src="images/profile.jpg" width="245" height="256" alt="Jumpei Arima">
+    <div>
+      <h1>Jumpei Arima</h1>
+      <p>
+        I'm a robotics researcher at <a href="https://global.toyota/en/">Toyota Motor Corporation</a>.
+      </p>
+      <p>
+        I received my master's (2021) and bachelor's (2019) degrees in mechanical engineering from
+        Meiji University, where I worked on autonomous navigation for mobile robots in <a href="https://amslab.tech/">Yoji Kuroda's lab (AMSL)</a>.
+        I was also a visitor at <a href="https://trail.t.u-tokyo.ac.jp/">TRAIL (Tokyo Robotics and AI Lab)</a>,
+        part of the Matsuo-Iwasawa Lab at the University of Tokyo, where I worked on home service robots
+        and multi-robot manipulation.
+      </p>
+      <p>
+        I work on <strong>robot learning from large-scale real-world data</strong>, including:
+      </p>
+      <ul>
+        <li><strong>Data collection</strong>: devices and systems for gathering manipulation data at scale.</li>
+        <li><strong>Robotics foundation models</strong>: training vision-language-action models on that data.</li>
+        <li><strong>Mobile manipulation</strong>: deploying learned policies on real robots.</li>
+      </ul>
+      <ul class="links">
+        <li><a href="mailto:arijun0307@gmail.com">Email</a></li>
+        <li><a href="https://github.com/Jumpei-Arima">GitHub</a></li>
+        <li><a href="https://x.com/arijun37">X</a></li>
+        <li><a href="https://www.linkedin.com/in/jumpei-arima-400a32166">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=R_aaRdkAAAAJ">Scholar</a></li>
+        <li><a href="data/Jumpei-Arima-CV.pdf">CV</a></li>
+      </ul>
+    </div>
+  </header>
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+  <main>
+    <section>
+      <h2>News</h2>
+      <ul class="news">
+        <li><time datetime="2026-11">Nov 2026</time><span>Released the <a href="https://research.airoa.io/publications/moma/">AIRoA MoMa</a> platform paper, with a 5,025-hour dataset and a pre-trained VLA checkpoint.</span></li>
+        <li><time datetime="2026">2026</time><span><a href="https://yubi.airoa.io/">YUBI</a> accepted to <strong>CoRL 2026</strong>.</span></li>
+        <li><time datetime="2026-08">Aug 2026</time><span>Demonstrated robot teleoperation on the AI Robot Living Lab tour at <a href="https://www.miraikan.jst.go.jp/events/202608204653.html">Miraikan's physical AI event</a> (<a href="https://blog.miraikan.jst.go.jp/articles/20260903post-624.html">report</a>, in Japanese).</span></li>
+        <li><time datetime="2026-06">Jun 2026</time><span>Released <a href="https://yubi.airoa.io/">YUBI</a>, a finger-driven gripper for collecting bimanual manipulation data at scale.</span></li>
+        <li><time datetime="2025-11">Nov 2025</time><span>Gave public talks at Miraikan as part of a <a href="https://www.miraikan.jst.go.jp/events/202510254255.html">robot remote-work experiment</a>, where visitors teleoperated robots in a convenience store setting (in Japanese).</span></li>
+        <li><time datetime="2025-09">Sep 2025</time><span>Released the <a href="https://arxiv.org/abs/2509.25032">AIRoA MoMa Dataset</a>.</span></li>
+        <li><time datetime="2025-03">Mar 2025</time><span>Interviewed by Toyota about our collaborative research on <a href="https://global.toyota/en/mobility/frontier-research/42394425.html">robotics foundation models</a>.</span></li>
+      </ul>
+    </section>
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+    <section>
+      <h2>Research</h2>
+      <p class="note"><span>Highlighted</span> papers are ones I co-led.</p>
 
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
+      <article class="entry lead">
+        <video class="thumb" src="images/papers/yubi.mp4" poster="images/papers/yubi.jpg" autoplay loop muted playsinline aria-label="Bimanual manipulation of bolts and nuts with YUBI grippers"></video>
+        <div>
+          <h3><a href="https://yubi.airoa.io/">YUBI: Yielding Universal Bidigital Interface for Bimanual Dexterous Manipulation at Scale</a></h3>
+          <p>Takehiko Ohkawa*, <strong>Jumpei Arima*</strong>, Yuki Noguchi, Masatoshi Tateno, Makoto Sugiura, Takuya Okubo, Kengo Ikeuchi, Yuma Shin, Hiroki Nishizawa, Naoaki Kanazawa, Yuki Wakayama, Daiki Fukunaga, Koshi Makihara, Tomohiro Motoda, Floris Erich, Yukiyasu Domae, Tatsuya Matsushima, Yoshihiro Okumatsu, Kei Ota</p>
+          <p class="foot">*Project co-lead</p>
+          <p><em>CoRL</em>, 2026</p>
+          <p><a href="https://yubi.airoa.io/">project page</a> / <a href="https://arxiv.org/abs/2606.10244">arXiv</a> / <a href="https://github.com/toyota/yubi-hw">hardware</a> / <a href="https://github.com/airoa-org/yubi-sw">software</a></p>
+          <p class="takeaway">A gripper that follows the operator's fingers directly, used to collect 54,560 hours of data. One policy trained on it transfers across UR, Franka, and ELEY robots.</p>
+        </div>
+      </article>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+      <article class="entry">
+        <video class="thumb" src="images/papers/moma.mp4" poster="images/papers/moma.jpg" autoplay loop muted playsinline aria-label="A Toyota HSR cleaning a table"></video>
+        <div>
+          <h3><a href="https://research.airoa.io/publications/moma/">AIRoA MoMa: A Fleet-Scale Platform for Mobile-Manipulation Data Collection, Conversion, and VLA Pre-Training</a></h3>
+          <p>Ryosuke Takanami, Petr Khrapchenkov, <strong>Jumpei Arima</strong>, Takuya Okubo, Genki Sano, Akinobu Mizutani, Tomohiro Motoda, Kensuke Chiyoma, Masafumi Takahashi, Akihito Goto, Yueh-Hua Wu, Hakaru Tamukoh, Hiroshi Bito, Yukiyasu Domae, Yusuke Iwasawa, Yutaka Matsuo, Tetsuya Ogata, Kei Ota, Tatsuya Matsushima</p>
+          <p><em>arXiv preprint</em>, 2026</p>
+          <p><a href="https://research.airoa.io/publications/moma/">project page</a> / <a href="https://arxiv.org/abs/2611.40310">arXiv</a> / <a href="https://huggingface.co/datasets/airoa-org/airoa-moma-5k">dataset</a> / <a href="https://huggingface.co/airoa-org/airoa-pi05-hsr-base">model</a> / <a href="https://github.com/airoa-org/rebake">code</a></p>
+          <p class="takeaway">How 56 Toyota HSRs at eight sites recorded over 80,000 hours of teleoperation, with an open dataset, conversion tool, and VLA checkpoint.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/papers/eley.jpg" alt="The ELEY robot opening a door and hammering a peg">
+        <div>
+          <h3><a href="https://aistairc.github.io/IROS2026-workshop/assets/pdf/papers/18.pdf">ELEY: A Hardware-Readiness Perspective on Industrial Robot Learning</a></h3>
+          <p>Kohei Iwano, Yuki Wakayama, Jin Ito, <strong>Jumpei Arima</strong>, Taro Takahashi, Yoshihiro Okumatsu</p>
+          <p><em>IROS Workshop (IARL)</em>, 2026</p>
+          <p><a href="https://aistairc.github.io/IROS2026-workshop/assets/pdf/papers/18.pdf">paper</a> / <a href="https://aistairc.github.io/IROS2026-workshop/">workshop</a></p>
+          <p class="takeaway">Giving a VLA policy sensorless joint-torque estimates raises door-opening success from 28% to 80%.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/papers/moma-dataset.jpg" alt="Example tasks in the AIRoA MoMa Dataset">
+        <div>
+          <h3><a href="https://arxiv.org/abs/2509.25032">AIRoA MoMa Dataset: A Large-Scale Hierarchical Dataset for Mobile Manipulation</a></h3>
+          <p>Ryosuke Takanami, Petr Khrapchenkov, Shu Morikuni, <strong>Jumpei Arima</strong>, Yuta Takaba, Shunsuke Maeda, Takuya Okubo, Genki Sano, Satoshi Sekioka, Aoi Kadoya, Motonari Kambara, Naoya Nishiura, Haruto Suzuki, Takanori Yoshimoto, Koya Sakamoto, Shinnosuke Ono, Hu Yang, Daichi Yashima, Aoi Horo, Tomohiro Motoda, Kensuke Chiyoma, Hiroshi Ito, Koki Fukuda, Akihito Goto, Kazumi Morinaga, Yuya Ikeda, Riko Kawada, Masaki Yoshikawa, Norio Kosuge, Yuki Noguchi, Kei Ota, Tatsuya Matsushima, Yusuke Iwasawa, Yutaka Matsuo, Tetsuya Ogata</p>
+          <p><em>arXiv preprint</em>, 2025</p>
+          <p><a href="https://arxiv.org/abs/2509.25032">arXiv</a> / <a href="https://huggingface.co/datasets/airoa-org/airoa-moma">dataset</a></p>
+          <p class="takeaway">25,469 HSR episodes with wrist force-torque signals, two-level task annotations, and labeled failures.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/papers/push.jpg" alt="Mobile robots pushing a rope into a target shape">
+        <div>
+          <h3><a href="https://sites.google.com/view/ciom/home">Collective Intelligence for 2D Push Manipulations with Mobile Robots</a></h3>
+          <p>So Kuroki, Tatsuya Matsushima, <strong>Jumpei Arima</strong>, Hiroki Furuta, Yutaka Matsuo, Shixiang Shane Gu, Yujin Tang</p>
+          <p><em>IEEE Robotics and Automation Letters (RA-L)</em>, 2023</p>
+          <p><a href="https://sites.google.com/view/ciom/home">project page</a> / <a href="https://doi.org/10.1109/LRA.2023.3261751">paper</a> / <a href="https://arxiv.org/abs/2211.15136">arXiv</a></p>
+          <p class="takeaway">Distilling a soft-body physics planner into an attention network lets a team of robots push objects together and adapt when one is removed.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/papers/wrc.jpg" alt="The customized Toyota HSR used in World Robot Challenge 2020">
+        <div>
+          <h3><a href="https://arxiv.org/abs/2207.10106">World Robot Challenge 2020 – Partner Robot: A Data-Driven Approach for Room Tidying with Mobile Manipulator</a></h3>
+          <p>Tatsuya Matsushima, Yuki Noguchi, <strong>Jumpei Arima</strong>, Toshiki Aoki, Yuki Okita, Yuya Ikeda, Koki Ishimoto, Shohei Taniguchi, Yuki Yamashita, Shoichi Seto, Shixiang Shane Gu, Yusuke Iwasawa, Yutaka Matsuo</p>
+          <p><em>Advanced Robotics</em>, 2022</p>
+          <p><a href="https://doi.org/10.1080/01691864.2022.2114297">paper</a> / <a href="https://arxiv.org/abs/2207.10106">arXiv</a></p>
+          <p class="takeaway">A household robot system built on learned recognition and grasping, which won second prize in the competition.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/papers/edge-node.jpg" alt="Navigation result using an edge-node map">
+        <div>
+          <h3><a href="https://doi.org/10.20965/jrm.2020.p1112">Development of Edge-Node Map Based Navigation System Without Requirement of Prior Sensor Data Collection</a></h3>
+          <p>Kazuki Takahashi, <strong>Jumpei Arima</strong>, Toshihiro Hayata, Yoshitaka Nagai, Naoya Sugiura, Ren Fukatsu, Wataru Yoshiuchi, Yoji Kuroda</p>
+          <p><em>Journal of Robotics and Mechatronics (JRM)</em>, 2020</p>
+          <p><a href="https://doi.org/10.20965/jrm.2020.p1112">paper</a></p>
+          <p class="takeaway">A robot navigates with a simple map made from electronic maps, so it never has to drive the area beforehand to collect sensor data.</p>
+          <p class="foot">Figure from the paper, <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a></p>
+        </div>
+      </article>
+
+      <h3 class="sub">Publications in Japanese</h3>
+      <ul class="pubs">
+        <li>
+          <a class="title" href="https://doi.org/10.11517/pjsai.JSAI2026.0_2G6OS47c03">Field Trial on the Scalability of Service Robotics Utilizing a Science Museum</a> <span lang="ja">(科学館を活用したサービスロボティクスのスケール化に関する実証実験)</span><br>
+          Tatsuya Matsushima, <strong>Jumpei Arima</strong>, Risa Wakabayashi, Hikaruko Aoki, Kosuke Higuchi, He Jiang, Naoki Nishikori<br>
+          <em>Annual Conference of the Japanese Society for Artificial Intelligence (JSAI)</em>, 2026
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.7210/jrsj.42.189">Data-driven Development Process in Service Robot Systems</a> <span lang="ja">(サービスロボットシステムにおけるデータドリブンな開発工程の検討)</span><br>
+          Tatsuya Matsushima, Yuki Noguchi, <strong>Jumpei Arima</strong>, Keno Harada, Toshiki Aoki, Yuki Okita, Yuya Ikeda, Koki Ishimoto, Shohei Taniguchi, Yuki Yamashita, Shoichi Seto, Shixiang Shane Gu, Yusuke Iwasawa, Yutaka Matsuo<br>
+          <em>Journal of the Robotics Society of Japan, 42(2), 189–192</em>, 2024
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.11517/pjsai.JSAI2022.0_2M5OS19c04">Effect of Temporal Discretization in Control Policy Learning Algorithms and Their Extensions to Continuous Time</a> <span lang="ja">(制御方策の学習アルゴリズムにおける時間の離散化の影響と連続時間への拡張に向けた考察)</span><br>
+          Tatsuya Matsushima, <strong>Jumpei Arima</strong>, Kaito Suzuki, Yusuke Iwasawa, Yutaka Matsuo<br>
+          <em>Annual Conference of the Japanese Society for Artificial Intelligence (JSAI)</em>, 2022
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.11517/pjsai.JSAI2019.0_4Rin119">Motion Planning with Deep Reinforcement Learning without Using the Pre-Environment Map for Autonomous Mobile Robot</a> <span lang="ja">(自律移動ロボットのための事前環境地図を必要としない深層強化学習を用いた動作計画)</span><br>
+          <strong>Jumpei Arima</strong>, Yoji Kuroda<br>
+          <em>Annual Conference of the Japanese Society for Artificial Intelligence (JSAI)</em>, 2019
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Open Source</h2>
+      <article class="entry">
+        <img class="thumb" src="images/projects/yubi-hw.jpg" alt="Parts of the YUBI glove and gripper">
+        <div>
+          <h3><a href="https://github.com/toyota/yubi-hw">yubi-hw: YUBI Hardware</a></h3>
+          <p><a href="https://github.com/toyota/yubi-hw">code</a> / <a href="https://yubi.airoa.io/">project page</a></p>
+          <p>Open hardware design for the YUBI glove and robot gripper, with CAD files, a bill of materials, and assembly instructions.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/projects/yubi-sw.jpg" alt="The YUBI gripper">
+        <div>
+          <h3><a href="https://github.com/airoa-org/yubi-sw">yubi-sw: YUBI Data Collection Software</a></h3>
+          <p><a href="https://github.com/airoa-org/yubi-sw">code</a> / <a href="https://yubi.airoa.io/">project page</a></p>
+          <p>Operator-side software that launches the YUBI devices and connects them to the data collection backend through ROS 2.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <img class="thumb" src="images/projects/roomba-hack.jpg" alt="System diagram from the course, showing a Roomba and a computer">
+        <div>
+          <h3><a href="https://matsuolab.github.io/roomba_hack_course/course/">Roomba Hack: Introduction to Robot Systems</a></h3>
+          <p><a href="https://matsuolab.github.io/roomba_hack_course/course/">course (Japanese)</a> / <a href="https://github.com/matsuolab/roomba_hack">code</a></p>
+          <p>A hands-on course from Matsuo Lab on building intelligent robot systems with a Roomba, covering ROS, sensing, localization, navigation, and 3D vision.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <video class="thumb" src="images/projects/dwa.mp4" poster="images/projects/dwa.jpg" autoplay loop muted playsinline aria-label="DWA planner demo"></video>
+        <div>
+          <h3><a href="https://github.com/amslabtech/dwa_planner">dwa_planner: Dynamic Window Approach Planner</a></h3>
+          <p><a href="https://github.com/amslabtech/dwa_planner">code</a></p>
+          <p>A ROS implementation of the Dynamic Window Approach for local path planning, developed at AMSL, Meiji University.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <video class="thumb square" src="images/projects/nsmr.mp4" poster="images/projects/nsmr.jpg" autoplay loop muted playsinline aria-label="Navigation simulator demo"></video>
+        <div>
+          <h3><a href="https://github.com/Jumpei-Arima/Navigation_Simulator_for_Mobile_Robot">NSMR: Navigation Simulator for Mobile Robot</a></h3>
+          <p><a href="https://github.com/Jumpei-Arima/Navigation_Simulator_for_Mobile_Robot">code</a></p>
+          <p>A Python simulator for mobile robot navigation, installable with <code>pip install nsmr</code>.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

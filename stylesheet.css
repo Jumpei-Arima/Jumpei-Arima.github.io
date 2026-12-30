@@ -1,0 +1,60 @@
+:root { --link: #1772d0; --hover: #f09228; --muted: #595959; --lead: #ffffd0; }
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  background: #fff;
+  color: #000;
+  font: 16px/1.5 'Lato', Verdana, Helvetica, sans-serif;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--hover); }
+img, video { display: block; max-width: 100%; height: auto; }
+
+h1 { margin: 0 0 12px; font-size: 36px; font-weight: 400; line-height: 1.2; text-align: center; }
+h2 { margin: 48px 0 16px; font-size: 26px; font-weight: 400; line-height: 1.2; }
+h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+/* Intro */
+.intro { display: grid; grid-template-columns: 30% 1fr; gap: 40px; align-items: center; }
+.intro .photo { width: 245px; margin: 0 auto; border-radius: 16px; }
+.intro ul { margin: 0 0 12px; padding-left: 1.2em; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; margin: 20px 0 0; padding: 0; list-style: none; }
+.links li + li::before { content: "/"; margin: 0 10px; }
+
+/* News */
+.news { margin: 0; padding: 0; list-style: none; }
+.news li { display: grid; grid-template-columns: 104px 1fr; padding: 3px 0; }
+.news time { font-weight: 700; }
+
+/* Papers and projects */
+.note { margin: -8px 0 14px; color: var(--muted); font-size: 14px; }
+.note span { padding: 1px 6px; background: var(--lead); color: #000; }
+.entry { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: center; margin-bottom: 12px; padding: 16px; }
+.entry.lead { background: var(--lead); }
+.entry .thumb { width: 100%; border-radius: 4px; }
+.entry .thumb.square { width: 200px; margin: 0 auto; }
+.entry p { margin: 2px 0 0; }
+.entry .foot { color: var(--muted); font-size: 13px; }
+.entry .takeaway { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #ebeaf3; font-size: 15px; line-height: 1.45; }
+
+.sub { margin: 24px 0 10px; font-size: 18px; }
+.pubs { margin: 0; padding-left: 1.2em; }
+.pubs li { margin-bottom: 14px; }
+.pubs .title { font-weight: 700; }
+
+@media (max-width: 768px) {
+  body { padding: 16px 16px 32px; font-size: 15px; }
+  h1 { font-size: 30px; }
+  h2 { margin-top: 36px; font-size: 22px; }
+  .intro, .entry { grid-template-columns: minmax(0, 1fr); }
+  .intro { gap: 20px; }
+  .intro .photo { width: 220px; margin: 0 auto; }
+  .entry { gap: 12px; padding: 14px; }
+  .entry .thumb { max-width: 320px; margin: 0 auto; }
+  .news li { grid-template-columns: 88px 1fr; }
+}
